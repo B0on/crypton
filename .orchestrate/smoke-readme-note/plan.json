@@ -1,0 +1,36 @@
+{
+  "$schema": "/home/ubuntu/.cursor/plugins/cache/cursor-public/9333/683cdbda983ea8be4b766ac3fe94b7b88e7f75ad/skills/orchestrate/schemas/plan.schema.json",
+  "goal": "Smoke test: add a short Orchestrate test note to README only; no code changes.",
+  "summary": "smoke test of the new orchestrate substrate",
+  "dispatcher": { "firstName": "Ari" },
+  "selfAgentId": "bc-b681ee5e-4fa6-41a6-b61c-788be41be254",
+  "rootSlug": "smoke-readme-note",
+  "baseBranch": "main",
+  "repoUrl": "https://github.com/B0on/crypton",
+  "syncStateToGit": true,
+  "tasks": [
+    {
+      "name": "add-readme-note",
+      "type": "worker",
+      "scopedGoal": "Add a short Orchestrate smoke-test note to the repository README. The repo currently has no README.md, so create `README.md` at the repo root with a friendly header for the project (e.g. `# crypton`) and a short paragraph under a `## Orchestrate smoke test` section noting that this commit was produced by the Orchestrate substrate as an end-to-end smoke test. Keep the entire file under ~20 lines of Markdown. Do not modify, create, or rename any other files. Do not touch `nyabc.png`, configuration files, or anything outside `README.md`.",
+      "pathsAllowed": ["README.md"],
+      "pathsForbidden": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.py", "**/*.go", "**/*.rs", "**/*.java", "**/*.kt", "**/*.rb", "**/*.php", "**/*.cs", "**/*.cpp", "**/*.c", "**/*.h", "**/*.hpp", "**/*.swift", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.gif", "**/package.json", "**/package-lock.json", "**/yarn.lock", "**/bun.lock", "**/pnpm-lock.yaml", "**/.gitignore", "**/.github/**", "**/.orchestrate/**"],
+      "acceptance": [
+        "`README.md` exists at the repo root and contains an `## Orchestrate smoke test` section",
+        "The README mentions that the change was produced by the Orchestrate substrate",
+        "`git diff --name-only main..HEAD` lists exactly one path: `README.md`",
+        "No code files (.ts/.tsx/.js/.py/.go/.rs/etc.) are added, modified, or deleted"
+      ],
+      "verify": "## Setup\n- Clone or check out the worker branch.\n\n## Automated\n- Run `git diff --name-only origin/main..HEAD` and confirm it lists exactly `README.md`.\n- Run `wc -l README.md` and confirm the file is well under 30 lines.\n\n## Manual\n- Open `README.md` in a markdown previewer and confirm the `## Orchestrate smoke test` section reads naturally and mentions the Orchestrate substrate.\n\n## Gotchas\n- Do not stage anything outside `README.md`.\n- Do not delete or move `nyabc.png`.",
+      "openPR": true,
+      "maxAttempts": 2,
+      "measurements": [
+        {
+          "name": "changed-files",
+          "command": "git diff --name-only origin/main..HEAD",
+          "parser": { "kind": "wc-l" }
+        }
+      ]
+    }
+  ]
+}
