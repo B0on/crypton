@@ -1,0 +1,8 @@
+2026-05-29T23:58Z root-planner bc-b681ee5e-4fa6-41a6-b61c-788be41be254: orchestrate loop blocked at load time.
+  reason: CURSOR_API_KEY required; see cursor-sdk/references/auth.md
+  source: bun cli.ts run --root /workspace/.orchestrate/smoke-readme-note (exit code 2)
+  env probe: CURSOR_API_KEY UNSET, SLACK_BOT_TOKEN UNSET, SLACK_CHANNEL_ID UNSET
+  workspace state: plan.json committed on cursor/orchestrate-smoke-readme-e254; state.json never initialized because AgentManager refused to load without CURSOR_API_KEY
+  action required (Ari): add CURSOR_API_KEY (personal user key from Cursor Dashboard > Integrations) to Cursor Cloud Agents > Secrets, then respawn this planner or `bun cli.ts run --root /workspace/.orchestrate/smoke-readme-note` to resume
+  optional: add SLACK_BOT_TOKEN + SLACK_CHANNEL_ID for run-thread visibility (Andon + status mirrors). Loop runs correctly without them; Slack writes silently no-op.
+  note: agent VM also lacked `bun` on PATH; this run installed it locally (~/.bun/bin). Future agents should either bake bun into the base image or run an env-setup agent at cursor.com/onboard so the loop starts in <1s instead of waiting on a fresh install.
